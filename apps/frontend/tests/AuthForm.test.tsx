@@ -25,6 +25,22 @@ describe('AuthForm', () => {
     expect(onSubmit).toHaveBeenCalledWith('person@example.com', 'firebase-only');
   });
 
+  test('submits valid login credentials from the password field keyboard', async () => {
+    const onSubmit = jest.fn().mockResolvedValue(undefined);
+    await render(<AuthForm mode="login" onSubmit={onSubmit} />);
+
+    const password = screen.getByLabelText('Senha');
+    await fireEvent(password, 'submitEditing');
+    expect(onSubmit).not.toHaveBeenCalled();
+
+    await fireEvent.changeText(screen.getByLabelText('Email'), 'person@example.com');
+    await fireEvent.changeText(password, 'firebase-only');
+    await fireEvent(password, 'submitEditing');
+
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+    expect(onSubmit).toHaveBeenCalledWith('person@example.com', 'firebase-only');
+  });
+
   test('blocks registration when password confirmation differs', async () => {
     const onSubmit = jest.fn();
     await render(<AuthForm mode="register" onSubmit={onSubmit} />);

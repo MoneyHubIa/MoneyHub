@@ -1,5 +1,5 @@
 import { validEmail } from '../utils/validation';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Pressable,
@@ -17,6 +17,7 @@ type AuthFormProps = Readonly<{
 
 export function AuthForm({ mode, onSubmit }: AuthFormProps) {
   const registering = mode === 'register';
+  const passwordInput = useRef<TextInput>(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmation, setConfirmation] = useState('');
@@ -59,7 +60,10 @@ export function AuthForm({ mode, onSubmit }: AuthFormProps) {
           autoComplete="email"
           keyboardType="email-address"
           maxLength={320} onChangeText={setEmail}
+          onSubmitEditing={registering ? undefined : () => passwordInput.current?.focus()}
+          returnKeyType={registering ? undefined : 'next'}
           style={styles.input}
+          submitBehavior={registering ? undefined : 'submit'}
           value={email}
         />
       </View>
@@ -69,6 +73,9 @@ export function AuthForm({ mode, onSubmit }: AuthFormProps) {
           accessibilityLabel="Senha"
           autoComplete={registering ? 'new-password' : 'current-password'}
           onChangeText={setPassword}
+          onSubmitEditing={registering ? undefined : submit}
+          ref={passwordInput}
+          returnKeyType={registering ? undefined : 'go'}
           secureTextEntry
           style={styles.input}
           value={password}
