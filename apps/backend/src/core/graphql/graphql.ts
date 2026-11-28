@@ -4,6 +4,7 @@ import { confirmAiOperationPlan, cancelAiOperationPlan, getAiOperationPlan } fro
 import { publicPlan } from '../../modules/ai/operations/types.js';
 import { bankingTypeDefs, bankingResolvers } from '../../modules/finance/banking/banking-graphql.js';
 import { bankStatementImportsTypeDefs, bankStatementImportsResolvers } from '../../modules/finance/bank-statement-imports/bank-statement-imports-graphql.js';
+import { bankNotificationsTypeDefs, bankNotificationsResolvers } from '../../modules/finance/bank-notifications/bank-notifications-graphql.js';
 import { financialGoalsTypeDefs, financialGoalsResolvers } from '../../modules/finance/financial-goals/financial-goals-graphql.js';
 import { GraphQLError } from 'graphql';
 import type { Prisma } from '../../generated/prisma/client.js';
@@ -567,6 +568,7 @@ export const typeDefs = `#graphql
   ${financialGoalsTypeDefs}
   ${bankingTypeDefs}
   ${bankStatementImportsTypeDefs}
+  ${bankNotificationsTypeDefs}
   type Health {
     status: String!
     service: String!
@@ -1205,6 +1207,7 @@ export const resolvers = {
     ...financialGoalsResolvers.Query,
     ...bankingResolvers.Query,
     ...bankStatementImportsResolvers.Query,
+    ...bankNotificationsResolvers.Query,
     aiOperationPlan: async (_: unknown, args: { id: string }, context: GraphQLContext) => publicPlan(await getAiOperationPlan(context, args.id)),
     health: () => ({
       status: 'ok',
@@ -1309,6 +1312,7 @@ export const resolvers = {
     ...financialGoalsResolvers.Mutation,
     ...bankingResolvers.Mutation,
     ...bankStatementImportsResolvers.Mutation,
+    ...bankNotificationsResolvers.Mutation,
     bootstrapProfile: async (
       _parent: unknown,
       args: { input: BootstrapProfileInput },

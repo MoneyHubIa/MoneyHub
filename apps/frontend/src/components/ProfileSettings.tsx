@@ -14,6 +14,7 @@ import { useAuth } from '../providers/AuthProvider';
 import { hasGraphQLErrorCode } from '../services/graphqlErrors';
 import { useTheme } from '../theme/ThemeContext';
 import type { ColorTokens } from '../theme/tokens';
+import { BankNotificationSettings } from './BankNotificationSettings';
 
 const MY_PROFILE_QUERY = gql`
   query MyProfile {
@@ -61,7 +62,7 @@ const themes: Array<{ value: ProfileTheme; label: string }> = [
   { value: 'DARK', label: 'Escuro' }
 ];
 
-export function ProfileSettings() {
+export function ProfileSettings({ onReviewBankNotifications }: { onReviewBankNotifications?: () => void } = {}) {
   const { theme: appTheme, setThemeMode } = useTheme();
   const styles = useMemo(() => getThemedStyles(appTheme), [appTheme]);
   const { resendEmailVerification, refreshEmailVerification } = useAuth();
@@ -330,6 +331,7 @@ export function ProfileSettings() {
           {saving ? <ActivityIndicator color="#ffffff" /> : <Text style={styles.saveText}>Salvar alterações</Text>}
         </Pressable>
       </View>
+      <BankNotificationSettings onReview={onReviewBankNotifications} />
     </View>
   );
 }

@@ -29,6 +29,7 @@ model User {
   financialGoals        FinancialGoal[]
   aiOperationPlans      AiOperationPlan[]
   bankStatementImports  BankStatementImport[]
+  bankNotificationSuggestions BankNotificationSuggestion[]
 
   @@map("users")
 }
@@ -363,6 +364,7 @@ model CreditCardPurchase {
   card CreditCard @relation(fields: [cardId], references: [id])
   categoryId String @map("category_id") @db.Uuid
   description String @db.VarChar(120)
+  purchasedOn DateTime? @map("purchased_on") @db.Date
   amount Decimal @db.Decimal(12,2)
   paidAmount Decimal @default(0) @map("paid_amount") @db.Decimal(12,2)
   dueDate DateTime @map("due_date") @db.Date
@@ -373,6 +375,26 @@ model CreditCardPurchase {
   @@unique([cardId, operationId, installmentNumber])
   @@index([cardId, dueDate])
   @@map("credit_card_purchases")
+}
+
+model BankNotificationSuggestion {
+  id                 String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId             String   @map("user_id") @db.Uuid
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scopeId            String   @map("scope_id") @db.Uuid
+  eventId            String   @map("event_id") @db.Uuid
+  bankReference      String?  @map("bank_reference") @db.Char(64)
+  status             String   @db.VarChar(12)
+  movement           Json
+  action             Json
+  entityId           String?  @map("entity_id") @db.Uuid
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  expiresAt          DateTime @map("expires_at") @db.Timestamptz(3)
+
+  @@unique([userId, eventId])
+  @@unique([userId, bankReference])
+  @@index([userId, scopeId, status, expiresAt], map: "bank_notif_suggestions_scope_status_expires_idx")
+  @@map("bank_notification_suggestions")
 }
 model CreditCardPayment {
   allocations Json @default("{}")

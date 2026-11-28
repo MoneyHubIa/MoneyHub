@@ -18,6 +18,7 @@ firebase-debug.log*
 .gradle/
 .cxx/
 /apps/frontend/android/**/build/
+/apps/frontend/modules/*/android/build/
 cypress/videos/
 cypress/screenshots/
 .worktrees/
