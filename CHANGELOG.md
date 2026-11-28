@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.8.0](https://github.com/MoneyHubIa/MoneyHub/compare/v0.7.0...v0.8.0) (2026-11-28)
+
+### Features
+
+* sugerir lançamentos por notificações bancárias no Android ([178f7fd](https://github.com/MoneyHubIa/MoneyHub/commit/178f7fd932c99463f10ab834e8ac975951046ef4))
+
 ## [0.7.0](https://github.com/MoneyHubIa/MoneyHub/compare/v0.6.1...v0.7.0) (2026-11-11)
 
 ### Features
