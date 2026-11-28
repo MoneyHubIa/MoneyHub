@@ -53,6 +53,24 @@ Dashboards aceitam uma, várias ou todas as contas. Saldo das contas e resultado
 do período são exibidos separadamente. Transferências afetam saldo, mas não
 receitas/despesas do consolidado. Metas continuam com suas próprias regras.
 
+## Notificações bancárias no Android
+
+Em Ajustes de perfil → Notificações bancárias, selecione os apps bancários,
+vincule contas e cartões, escolha as categorias padrão e conceda o acesso no
+Android. O MoneyHub analisa as novas notificações desses apps em perfis BRL.
+O aviso no Android abre a sugestão. Lançar ou dar baixa exige confirmação no app.
+
+Pix, transferências, pagamentos concluídos e compras aprovadas podem gerar
+sugestões. Compras no crédito entram na fatura. Transferências próprias e
+pagamentos de fatura precisam de uma correspondência com contas ou cartões
+cadastrados. Os casos ambíguos podem usar a IA integrada após consentimento e
+quando o app estiver aberto. O trecho enviado tem identificadores ocultados.
+
+Aplique `20261128000000_bank_notification_suggestions` no backend e reconstrua
+o app Android para disponibilizar a captura. O módulo Kotlin inclui testes de
+classificação com textos fictícios. No Windows, execute
+`gradlew.bat :bank-notifications:testDebugUnitTest` em `apps/frontend/android`.
+
 ## Implantação e validação
 
 Execute `npm run db:generate -w apps/backend` e os checks antes da publicação.

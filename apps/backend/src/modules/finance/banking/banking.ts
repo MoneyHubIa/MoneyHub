@@ -14,6 +14,7 @@ export async function account(tx: Tx, userId: string, id?: string) {
 async function lock(tx: Tx, userId: string) {
   await tx.$queryRaw`SELECT id FROM users WHERE id = ${userId}::uuid FOR NO KEY UPDATE`;
 }
+export { lock as lockBankingUser };
 export async function accounts(context: GraphQLContext) {
   const userId = requireVerifiedUserId(context);
   const db = getPrismaClient();
@@ -190,7 +191,7 @@ export async function purchase(context: GraphQLContext, input: PurchaseInput) {
     }
     for (const part of parts) {
       const cycle = statementDates(start.getUTCFullYear(), month + part.number - input.first, card.dueDay, card.closingDay, card.dynamicDays, card.businessDays);
-      await tx.creditCardPurchase.create({ data: { cardId: card.id, categoryId: input.categoryId, description: input.description, amount: part.amount, dueDate: cycle.due, closingDate: cycle.closing, installmentNumber: part.number, installmentTotal: input.total, operationId: input.operationId } });
+      await tx.creditCardPurchase.create({ data: { cardId: card.id, categoryId: input.categoryId, description: input.description, purchasedOn: start, amount: part.amount, dueDate: cycle.due, closingDate: cycle.closing, installmentNumber: part.number, installmentTotal: input.total, operationId: input.operationId } });
       const cardStatementKey = card.id + ':' + cycle.due.toISOString().slice(0, 10);
       const existingStatement = await tx.accountPayable.findUnique({ where: { cardStatementKey } });
       const cycleItems = await tx.creditCardPurchase.findMany({ where: { cardId: card.id, dueDate: cycle.due } });

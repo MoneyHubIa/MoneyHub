@@ -50,6 +50,7 @@ import { QuickActionModal, type QuickAction } from './layout/QuickActionModal';
 import { QuickPills } from './layout/QuickPills';
 import { Sidebar } from './layout/Sidebar';
 import { NotificationCenter } from './NotificationCenter';
+import { BankNotificationReview } from './BankNotificationReview';
 import { PeriodComparison } from './PeriodComparison';
 import { ProfileSettings } from './ProfileSettings';
 import { RecurringTransactions } from './RecurringTransactions';
@@ -206,7 +207,8 @@ function formatLongDate(value: Date): string {
 export function DashboardShell(): React.JSX.Element {
   const { isDesktop } = useResponsive();
   const { theme, isDark } = useTheme();
-  const { logout } = useAuth();
+  const { logout, user } = useAuth();
+  const [bankNotificationReviewRequest, setBankNotificationReviewRequest] = useState(0);
   const router = useRouter();
   const apolloClient = useApolloClient();
 
@@ -763,7 +765,7 @@ export function DashboardShell(): React.JSX.Element {
       case 'dashboard':
         return renderDashboard();
       case 'ajustes':
-        return <ProfileSettings />;
+        return <ProfileSettings onReviewBankNotifications={() => setBankNotificationReviewRequest(previous => previous + 1)} />;
       case 'financeiro':
         return <FinancialCategories />;
       case 'transacoes':
@@ -930,6 +932,7 @@ export function DashboardShell(): React.JSX.Element {
       {isTransferOpen && <TransferModal onClose={() => setIsTransferOpen(false)} />}
 
       {quickAccountTab && <AccountsManager key={quickAccountTab} initialTab={quickAccountTab} modalOnly onClose={() => setQuickAccountTab(null)} />}
+      <BankNotificationReview owner={user?.emailVerified ? user.uid : undefined} request={bankNotificationReviewRequest} />
 
 
     </View>

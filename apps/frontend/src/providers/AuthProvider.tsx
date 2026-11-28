@@ -9,6 +9,7 @@ import {
   useState
 } from 'react';
 import type { AuthService, SessionUser } from '../services/authService';
+import { nativeBankNotifications } from '../services/bankNotifications';
 
 type AuthContextValue = Readonly<{
   loading: boolean;
@@ -28,6 +29,10 @@ type AuthProviderProps = PropsWithChildren<{
 }>;
 
 const acceptSession = async () => undefined;
+
+function synchronizeBankNotificationOwner(owner: string | null) {
+  return nativeBankNotifications?.setOwner(owner).catch(() => undefined);
+}
 
 function backendUnavailableError() {
   return Object.assign(
@@ -58,6 +63,9 @@ export function AuthProvider({
       try {
         await validateSession(sessionUser);
         if (generation === validationGeneration.current) {
+          await synchronizeBankNotificationOwner(sessionUser.emailVerified ? sessionUser.uid : null);
+        }
+        if (generation === validationGeneration.current) {
           setUser(sessionUser);
         }
       } catch {
@@ -83,6 +91,7 @@ export function AuthProvider({
       service.observeSession((sessionUser) => {
         if (!sessionUser) {
           validationGeneration.current += 1;
+          void synchronizeBankNotificationOwner(null);
           setUser(null);
           setLoading(false);
           return;
@@ -100,6 +109,7 @@ export function AuthProvider({
 
   const refreshEmailVerification = useCallback(async () => {
     const refreshedUser = await service.refreshEmailVerification();
+    await synchronizeBankNotificationOwner(refreshedUser.emailVerified ? refreshedUser.uid : null);
     setUser(refreshedUser);
     return refreshedUser.emailVerified;
   }, [service]);

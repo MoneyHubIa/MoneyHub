@@ -11,7 +11,10 @@ import { badInput } from './validation.js';
 // import flow. Do not send bank files to the model or let it confirm a batch.
 export const MANUAL_ONLY_OPERATIONS = {
   previewBankStatementImport: 'Requer um arquivo bancário selecionado pelo usuário.',
-  confirmBankStatementImport: 'Requer a revisão das linhas na interface de importação.'
+  confirmBankStatementImport: 'Requer a revisão das linhas na interface de importação.',
+  prepareBankNotification: 'Requer uma notificação capturada pelo Android.',
+  confirmBankNotification: 'Requer a confirmação do usuário na interface de notificações bancárias.',
+  ignoreBankNotification: 'Requer uma decisão do usuário na interface de notificações bancárias.'
 } as const;
 
 // Explicit business capability registry: new API mutations require a reviewed entry.
