@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.8.1](https://github.com/MoneyHubIa/MoneyHub/compare/v0.8.0...v0.8.1) (2026-11-28)
+
+### Bug Fixes
+
+* support keyboard navigation and submission on login ([9953aa6](https://github.com/MoneyHubIa/MoneyHub/commit/9953aa6ddd2f6209a6d6c1a7d88a47787e0d5ca6))
+
 ## [0.8.0](https://github.com/MoneyHubIa/MoneyHub/compare/v0.7.0...v0.8.0) (2026-11-28)
 
 ### Features
