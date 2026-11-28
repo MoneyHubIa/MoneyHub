@@ -17,6 +17,7 @@ import RegisterRoute from '../app/(auth)/register';
 import ForgotPasswordRoute from '../app/(auth)/forgot-password';
 import ResetPasswordRoute from '../app/reset-password';
 import DashboardRoute from '../app/(app)/index';
+import BankNotificationLink from '../app/(app)/bank-notifications';
 import VerifyEmailRoute from '../app/(app)/verify-email';
 import { LoadingScreen } from '../src/components/LoadingScreen';
 
@@ -36,7 +37,8 @@ let mockValidateSession: (() => Promise<void>) | undefined;
 let mockAuthSubmit: ((email: string, password: string) => Promise<void>) | undefined;
 
 jest.mock('expo-router', () => ({
-  Redirect: ({ href }: { href: string }) => <MockText>{`redirect:${href}`}</MockText>,
+  Redirect: ({ href }: { href: string | { pathname: string; params: Record<string, string> } }) =>
+    <MockText>{`redirect:${typeof href === 'string' ? href : JSON.stringify(href)}`}</MockText>,
   Stack: () => <MockText>stack</MockText>,
   useRouter: () => ({ replace: mockReplace }),
   usePathname: () => mockPathname,
@@ -317,6 +319,17 @@ describe('Expo application routes', () => {
       }
     }));
     expect(mockReplace).toHaveBeenCalledWith('/(app)');
+  });
+
+  test.each([
+    { event: '4f55a150-2ec7-417d-aea9-c45c2aaaaaaa', params: { bankNotification: '4f55a150-2ec7-417d-aea9-c45c2aaaaaaa' } },
+    { event: 'invalid', params: {} },
+    { event: ['4f55a150-2ec7-417d-aea9-c45c2aaaaaaa'], params: {} },
+    { event: undefined, params: {} }
+  ])('redirects the bank notification link with the expected params for $event', async ({ event, params }) => {
+    mockSearchParams = { event };
+    await render(<BankNotificationLink />);
+    expect(screen.getByText(`redirect:${JSON.stringify({ pathname: '/(app)', params })}`)).toBeOnTheScreen();
   });
 
   test('thin routes compose their target screens and sanitize reset params', async () => {
